@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Generator & Checker</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <div id="app" class="main-container">
+        <div class="header">
+            <h1>HASH GENERATOR & CHECKER</h1>
+            <p>SECURE CRYPTOGRAPHIC HASH VERIFICATION SYSTEM</p>
+        </div>
+
+    <div class="content-area">
+        <ul class="nav nav-pills mb-4 justify-content-center" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button 
+                    class="nav-link" 
+                    :class="{ active: activeTab === 'generate' }"
+                    @click="activeTab = 'generate'"
+                    type="button">
+                    Generate Hash
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button 
+                    class="nav-link"
+                    :class="{ active: activeTab === 'check' }"
+                    @click="activeTab = 'check'"
+                    type="button">
+                    Check Hash
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content">
+            <!-- Generate Hash Tab -->
+            <transition name="fade" mode="out-in">
+                <div v-if="activeTab === 'generate'" key="generate">
+                    <div class="mb-3">
+                        <label for="inputText" class="form-label">Input Text</label>
+                        <textarea 
+                            class="form-control" 
+                            v-model="generateForm.inputText" 
+                            rows="4" 
+                            placeholder="Enter text to hash...">
+                        </textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="hashAlgorithm" class="form-label">Hash Algorithm</label>
+                        <select class="form-select" v-model="generateForm.algorithm">
+                            <option value="SHA-1">SHA-1</option>
+                            <option value="SHA-256">SHA-256</option>
+                            <option value="SHA-384">SHA-384</option>
+                            <option value="SHA-512">SHA-512</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-generate" @click="generateHash">Generate Hash</button>
+                    
+                    <transition name="fade">
+                        <div v-if="generateForm.result" class="result-box">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <strong style="color: var(--secondary);">GENERATED HASH:</strong>
+                                <button class="btn-copy" @click="copyHash">
+                                    {{ copyButtonText }}
+                                </button>
+                            </div>
+                            <code>{{ generateForm.result }}</code>
+                        </div>
+                    </transition>
+                </div>
+                
+                <!-- Check Hash Tab -->
+                <div v-else key="check">
+                    <div class="mb-3">
+                        <label for="checkInputText" class="form-label">Input Text</label>
+                        <textarea 
+                            class="form-control" 
+                            v-model="checkForm.inputText" 
+                            rows="3" 
+                            placeholder="Enter original text...">
+                        </textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="checkHashAlgorithm" class="form-label">Hash Algorithm</label>
+                        <select class="form-select" v-model="checkForm.algorithm">
+                            <option value="SHA-1">SHA-1</option>
+                            <option value="SHA-256">SHA-256</option>
+                            <option value="SHA-384">SHA-384</option>
+                            <option value="SHA-512">SHA-512</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="compareHash" class="form-label">Hash to Compare</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            v-model="checkForm.compareHash" 
+                            placeholder="Enter hash to verify...">
+                    </div>
+                    
+                    <button class="btn-check-hash" @click="checkHash">Verify Hash</button>
+                    
+                    <transition name="fade">
+                        <div v-if="checkForm.result" class="alert alert-custom mt-4" :class="checkForm.result.class">
+                            <strong>{{ checkForm.result.title }}</strong>
+                            <p class="mb-0">{{ checkForm.result.message }}</p>
+                            <div>
+                                <span class="match-badge" :class="checkForm.result.badgeClass">
+                                    {{ checkForm.result.badge }}
+                                </span>
+                            </div>
+                        </div>
+                    </transition>
+                </div>
+            </transition>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.prod.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
